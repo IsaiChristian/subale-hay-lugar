@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Súbale, hay lugar: carreras de combis por Chiapas</title>
+<meta name="description" content="Maneja tu combi por Tuxtla, San Cristóbal, Chiapa de Corzo y Palenque. Sube pasaje, esquiva baches y entra a la tabla de récords. Gratis y sin instalar nada.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4db9ea">
+<!-- el servidor cambia %SITIO% por la dirección real; sin ella WhatsApp y Facebook no muestran la imagen -->
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Pozolcode">
+<meta property="og:title" content="¡Súbale, hay lugar!"><meta property="og:description" content="Carreras de combis por Chiapas. Sube pasaje, esquiva baches y gánale a tus amigos.">
+<meta property="og:url" content="%SITIO%/"><meta property="og:image" content="%SITIO%/imagenes/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Una combi con la gente montada en el techo, corriendo por Tuxtla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagenes/icono-32.png" sizes="32x32" type="image/png"><link rel="icon" href="imagenes/icono-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="imagenes/icono-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Chango;src:url(letras/chango.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Baloo 2';src:url(letras/baloo2.woff2) format('woff2');font-weight:500 800;font-display:swap}
+:root{color-scheme:light;--ink:#2b1530;--pink:#e5196e;--teal:#0a8f94;--sun:#ffc928;--paper:#fff8ea;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#a8e2f3;color:var(--ink);font:500 17px/1.35 'Baloo 2',system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#game{position:relative;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+h1,h2,.num,.titulo{font-family:Chango,'Arial Black',sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 19px/1 'Baloo 2',system-ui,sans-serif;border:0;cursor:pointer;color:var(--ink);touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+input{border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;touch-action:manipulation}
+input:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+
+/* ---- carga: la franja verde de la combi es la barra ---- */
+#carga{position:absolute;inset:0;z-index:20;overflow:hidden;background:linear-gradient(#4db9ea,#a8e2f3 45%,#fff0cf 62%);transition:opacity .35s;text-align:center}
+#carga.sale .combi{transform:translate(120vw,0);transition:transform .75s cubic-bezier(.6,-.12,.9,.5)}
+#carga.ido{opacity:0;pointer-events:none}
+.titulo{position:absolute;z-index:2;left:0;right:0;top:calc(26px + var(--st));text-align:center;font-size:clamp(40px,13.2vw,86px);line-height:1;color:var(--paper);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
+.titulo span{display:block;white-space:nowrap}.titulo span+span{color:var(--sun)}
+.nube{position:absolute;width:150px;fill:#ffffffc0;animation:nube 26s linear infinite}
+@keyframes nube{from{transform:translateX(100vw)}to{transform:translateX(-180px)}}
+.suelo{position:absolute;left:0;right:0;top:62%;bottom:0;background:#12a5a0}
+.calle{height:86px;background:#5a4560;border-block:9px solid;border-image:repeating-linear-gradient(90deg,var(--pink) 0 34px,var(--paper) 34px 68px) 9;position:relative;overflow:hidden}
+.calle::after{content:"";position:absolute;top:30px;left:0;width:calc(100% + 96px);height:8px;background:repeating-linear-gradient(90deg,#f3d9a0 0 48px,#0000 48px 96px);animation:raya .5s linear infinite}
+@keyframes raya{to{transform:translateX(-96px)}}
+#carga{--an:min(84vw,440px,72vh)}.combi{position:absolute;left:50%;top:62%;width:var(--an);margin-left:calc(var(--an)/-2);margin-top:calc(var(--an)*-.6)}
+.caja{position:relative;aspect-ratio:960/704;animation:brinca .42s ease-in-out infinite alternate}
+.caja img{position:absolute;inset:0;width:100%;height:100%}
+#verde{clip-path:inset(0 calc(100% - 11.35%) 0 0)}
+@keyframes brinca{to{transform:translateY(-1.6%) rotate(.5deg)}}
+.ll{position:absolute;width:23.33%;height:auto;top:81.1%;margin:-11.66% 0 0 -11.66%;animation:gira .55s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.lee{position:absolute;left:0;right:0;top:calc(62% + 104px);color:var(--paper);padding:0 20px}
+#pct{font-size:52px;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}
+#frase{margin:4px 0 0;font-weight:700;font-size:19px;color:#fff}
+#fallo button{margin-top:12px;min-height:50px;padding:0 28px;border-radius:14px;background:var(--sun)}
+
+/* ---- carrera ---- */
+#hud,#hud *{pointer-events:none}
+.top{position:absolute;top:calc(10px + var(--st));left:50%;transform:translateX(-50%);width:min(100%,600px);padding:0 10px;display:flex;justify-content:space-between;align-items:flex-start}
+.box{background:var(--paper);border-radius:14px;padding:5px 11px 6px;font-size:14px;line-height:1.1;min-width:88px}
+.box+.box,.r{text-align:right}
+.box .num{display:block;font-size:22px;margin-top:2px}
+/* el marco va hueco: adentro se ve al chofer 3D */
+#mir{width:140px;height:82px;border:7px solid var(--ink);border-radius:22px;margin-top:-2px}
+#say{position:absolute;top:calc(98px + var(--st));left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:5px 14px;font-weight:700;font-size:18px;white-space:nowrap}
+#say::before{content:"";position:absolute;top:-8px;left:calc(50% - 8px);border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+#big{position:absolute;top:34%;left:0;right:0;text-align:center;font-size:clamp(44px,15vw,84px);color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+#pops{position:absolute;inset:0}
+#pops span{position:absolute;left:50%;top:44%;font:400 32px Chango,'Arial Black',sans-serif;white-space:nowrap;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;animation:up 1s ease-out forwards}
+@keyframes up{from{transform:translate(-50%,0)}to{transform:translate(-50%,-80px);opacity:0}}
+#load{position:absolute;bottom:calc(136px + var(--sb));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:5px 16px;font-weight:700;white-space:nowrap}
+#map{position:absolute;bottom:calc(32px + var(--sb));left:50%;transform:translateX(-50%);width:120px;height:96px}
+.st{position:absolute;bottom:calc(36px + var(--sb));width:88px;height:88px;border-radius:50%;background:#fff8eae0;display:grid;place-items:center;transition:transform .06s}
+.st svg{width:44px;height:44px}.st.on{background:var(--sun);transform:scale(.93)}
+#L{left:max(16px,calc(50% - 330px))}#R{right:max(16px,calc(50% - 330px))}
+.red{position:absolute;top:calc(146px + var(--st));width:44px;height:44px;padding:9px;background:var(--paper);border-radius:50%}
+.red svg{display:block;width:26px;height:26px}#snd{right:10px}#pau{left:10px}#snd[aria-pressed=true] .on,#snd[aria-pressed=false] .off{display:none}
+#tag{position:absolute;bottom:calc(7px + var(--sb));left:0;right:0;text-align:center;font-size:13px;font-weight:700;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;pointer-events:none}
+
+/* ---- pantallas ---- */
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(18px + var(--st)) calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl));overflow-y:auto;touch-action:pan-y}
+.panel>*{max-width:440px;width:100%;flex-shrink:0}
+.velo{background:rgba(43,21,48,.5)}.velo>*{margin-block:auto}
+.go{width:100%;min-height:58px;border-radius:16px;background:var(--pink);color:#fff;font-size:23px;box-shadow:0 5px 0 #9c0d49}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9c0d49}
+.alt{width:100%;min-height:48px;margin-top:14px;border-radius:14px;background:#ffe08a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .alt{font-size:17px}
+.liga{background:none;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 6px}
+#inicio{justify-content:flex-end;padding-bottom:calc(40px + var(--sb))}
+#inicio .go{min-height:66px;font:400 27px/1 Chango,'Arial Black',sans-serif}
+#inicio .alt{box-shadow:0 4px 0 #b98d2c}
+.card{background:var(--paper);border-radius:24px;padding:20px}
+.card h2{font-size:27px}
+.card p{margin:2px 0 12px}
+#rutas{justify-content:space-between}
+.arriba{display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+#records h2{font-size:clamp(26px,7.4vw,32px)}
+.arriba h1{font-size:clamp(21px,6.3vw,29px);white-space:nowrap}
+.arriba h1{color:var(--paper);-webkit-text-stroke:.24em var(--ink);paint-order:stroke fill}
+#volver{width:48px;height:48px;padding:10px;border-radius:50%;background:var(--paper)}
+.how{position:relative;background:var(--paper);border-radius:20px;padding:14px 16px 18px}
+#hero{position:absolute;right:6px;bottom:calc(100% - 5px);width:150px;height:158px;pointer-events:none}
+.mapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mapas button{padding:6px 2px 7px;border-radius:12px;font-size:13px;line-height:1.05;background:#f0e2c6;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:78px}
+.mapas button span{flex:1;display:grid;place-items:center}
+.mapas svg{width:92%;height:38px;border-radius:7px}.mapas [aria-checked=true]{background:var(--sun);box-shadow:0 0 0 3px var(--ink)}
+#mia{display:grid;grid-template-columns:auto 68px 1fr;gap:10px;align-items:center;margin-bottom:12px;text-align:left}
+#mia label{font-weight:700;font-size:16px;line-height:1.05}
+#num{width:100%;height:44px;font:400 21px/1 Chango,'Arial Black',sans-serif;text-align:center;padding:0}
+#franja{display:flex;gap:6px}#franja button{flex:1;height:44px;padding:0;border-radius:10px;border:3px solid var(--paper)}#franja [aria-checked=true]{box-shadow:0 0 0 3px var(--ink)}
+@media(max-width:359px){#mia{grid-template-columns:60px 1fr}#mia label{display:none}}
+#pasos{list-style:none;margin:14px 0 18px;padding:0;text-align:left;font-size:17px;line-height:1.25;display:grid;gap:12px}
+#pasos li{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}#pasos svg{display:block;width:62px;height:46px}#pasos b{color:#c20f58}
+.tec{display:none}@media(hover:hover) and (pointer:fine){.tec{display:inline}}
+#total{font-size:clamp(44px,13vw,60px);color:var(--pink);margin:6px 0 2px}
+#table{list-style:none;margin:0 0 12px;padding:8px 0;border-block:2px solid #ecdcc0;text-align:left;font-size:16px}
+#table li{display:flex;gap:10px;padding:2px 8px}#table span:last-child{margin-left:auto;font-weight:700}#table em{font:700 13px/1 'Baloo 2';background:var(--sun);border-radius:6px;padding:2px 6px}
+#puesto{font-weight:700;margin:0 0 12px}.mal{color:#b0114f}
+#apodar,#cambia{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;margin:0 0 14px}#apodar label,#cambia label{grid-column:1/-1;font-weight:700;line-height:1.2}#apodar small{grid-column:1/-1;font-size:14px;line-height:1.2}
+#apodar input,#cambia input{height:48px;padding:0 12px;font:700 19px/1 'Baloo 2',sans-serif;width:100%}#apodar button,#cambia button{border-radius:12px;background:var(--teal);color:#fff;padding:0 18px;min-height:48px}
+#copytxt{font-size:14px;margin:10px 0 0;user-select:text;-webkit-user-select:text}
+/* récords */
+#records .card{padding:16px;display:flex;flex-direction:column;height:min(100%,690px)}#records .mapas{margin:12px 0 10px}
+#recCats{display:grid;grid-template-columns:repeat(3,1fr);background:#f0e2c6;border-radius:12px;padding:4px}#recCats button{min-height:40px;border-radius:9px;background:none;font-size:17px}#recCats [aria-checked=true]{background:var(--ink);color:#fff}
+#alcance{font-size:14px;line-height:1.2;margin:8px 0 6px}
+#lista{list-style:none;margin:0;padding:3px;text-align:left;overflow-y:auto;touch-action:pan-y;flex:1 1 auto;min-height:120px}
+#lista li{display:grid;grid-template-columns:30px 52px 1fr auto;gap:8px;align-items:center;min-height:36px;padding:2px 8px 2px 4px;border-radius:10px}
+#lista li:nth-child(even){background:#f7ebd2}#lista b{font:400 17px/1 Chango,'Arial Black';text-align:center}#lista li:first-child{min-height:48px;background:var(--sun)}#lista li:first-child b{font-size:25px}#lista li:first-child :is(span,strong){font-size:20px}
+#lista i{font:400 15px/26px Chango,'Arial Black';text-align:center;border-radius:8px;border:2px solid var(--ink);height:30px}
+#lista span{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lista strong{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#lista .mia{box-shadow:0 0 0 3px var(--pink)}#lista .lejos{margin-top:10px}
+#nadie{flex:1;display:grid;place-content:center;padding:0 10px;margin:0;font-weight:700;font-size:18px}
+#mios{display:flex;flex-wrap:wrap;justify-content:center;font-size:15px;margin-top:6px}#mios>:first-child{flex:1 0 100%}#mios b{white-space:nowrap}#mios .liga{min-height:34px;margin:0 6px}#cambia{margin:6px 0 0}
+#records .alt{margin-top:auto;flex-shrink:0}
+
+/* pantallas bajitas y celular acostado */
+@media(max-height:700px){#records .mapas button{min-height:0}#records .mapas svg{display:none}#records .mapas{margin:8px 0}#lista li{min-height:32px}#records h2{font-size:24px}}
+@media(max-height:640px){#hero{width:120px;height:126px}#pasos{gap:7px;font-size:16px}.card{padding:14px 16px}}
+@media(max-height:520px){#mir,#map,#line{display:none}#load{bottom:calc(18px + var(--sb))}.red{top:calc(84px + var(--st))}#say{top:calc(12px + var(--st))}.card h2{font-size:23px}#total{font-size:36px;margin:2px 0}#table{padding:4px 0;margin-bottom:8px}.card p{margin-bottom:6px}}
+@media(orientation:landscape) and (min-aspect-ratio:11/10){
+ .titulo{right:auto;left:calc(5vw + var(--sl));width:42vw;text-align:left;transform-origin:0 100%;font-size:clamp(30px,min(5.2vw,15vh),84px);top:min(16vh,170px)}
+ #carga .titulo{left:0;right:0;width:auto;text-align:center;transform-origin:50% 50%;top:max(16px,6vh);font-size:clamp(30px,min(5.6vw,10vh),84px)}#carga{--an:min(58vh,480px)}#carga .titulo span{display:inline;margin:0 .1em}
+ #inicio{align-items:flex-start;justify-content:center;padding-left:calc(5vw + var(--sl));padding-top:min(48vh,440px);padding-bottom:44px}#inicio>*{width:42vw}
+ #rutas{align-items:flex-end;justify-content:center;gap:12px;padding-right:calc(4vw + var(--sr))}#rutas>*{width:min(46vw,440px)}#hero{right:calc(100% + 4px);bottom:0}
+ #tag{right:auto;left:calc(5vw + var(--sl));width:min(42vw,440px)}
+}
+@media(orientation:landscape) and (max-height:520px){.lee{top:calc(62% + 84px);display:flex;gap:16px;justify-content:center;align-items:center}#pct{font-size:32px}.calle{height:70px}.calle::after{top:22px}#inicio{padding-top:42vh;padding-bottom:30px}#inicio .go{min-height:54px}#inicio .alt{margin-top:10px;min-height:44px}
+ #como .card,#records .card,#end .card{max-width:640px}#como .go,#end .go{min-height:48px}#end .alt{margin-top:10px;min-height:42px}#pasos{grid-template-columns:1fr 1fr;margin:8px 0 10px;font-size:15px}#pasos li{grid-template-columns:48px 1fr}#pasos svg{width:48px;height:36px}}
+@media(prefers-reduced-motion:reduce){#pops span{animation:gone 1s steps(1) forwards}.caja,.ll,.nube,.calle::after{animation:none}.nube{opacity:0}#carga.sale .combi{transform:none}}@keyframes gone{to{opacity:0}}
+</style></head><body>
+<main id="game">
+<canvas id="c" aria-label="Circuito de combis de juguete sobre una mesa de fonda"></canvas>
+<div id="hud" hidden>
+ <div class="top"><div class="box">Lugar<span class="num" id="pos">4º</span></div><div id="mir"></div><div class="box r">Vuelta <b id="lap">1/3</b><span class="num" id="cash">$0</span></div></div>
+ <div id="say" hidden></div><div id="big" class="num" hidden></div><div id="pops"></div>
+ <div id="load">Combi vacía</div><svg id="map"></svg>
+ <div class="st" id="L"><svg viewBox="0 0 24 24" fill="#2b1530"><path d="M16 3v18L4 12z"/></svg></div><div class="st" id="R"><svg viewBox="0 0 24 24" fill="#2b1530"><path d="M8 3v18l12-9z"/></svg></div>
+</div>
+<button class="red" id="snd" hidden aria-label="Silenciar" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1530" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#2b1530" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="off" d="M17 9.500l5 5m0-5l-5 5"/></svg></button>
+<button class="red" id="pau" hidden aria-label="Pausa"><svg viewBox="0 0 24 24" fill="#2b1530"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
+
+<section class="panel" id="inicio" hidden><h1 class="titulo"><span>¡Súbale,</span><span>hay lugar!</span></h1>
+<div><button class="go" id="jugar">Jugar</button><div class="two"><button class="alt" id="verRec">Récords</button><button class="alt" id="verComo">Cómo se juega</button></div></div></section>
+
+<section class="panel" id="rutas" hidden><div class="arriba"><button id="volver" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1530" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></svg></button><h1>Elige tu ruta</h1></div>
+<div class="how"><canvas id="hero"></canvas><div id="maps" class="mapas" role="radiogroup" aria-label="Ruta"></div>
+<div id="mia"><label for="num">Tu combi</label><input id="num" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Número del techo, de 1 a 3 cifras"><div id="franja" role="radiogroup" aria-label="Color de la franja"></div></div>
+<button class="go" id="play">Arrancar</button></div></section>
+
+<section class="panel velo" id="como" hidden><div class="card"><h2>Cómo se juega</h2><ul id="pasos">
+<li><svg viewBox="0 0 62 46"><circle cx="16" cy="23" r="14" fill="#ffc928"/><circle cx="46" cy="23" r="14" fill="#f0e2c6"/><path fill="#2b1530" d="M20 15v16L9 23zM42 15v16l11-8z"/></svg><span><b>Mantén presionado un lado</b> para dar vuelta. La combi acelera sola. <span class="tec">En compu, usa las flechas.</span></span></li>
+<li><svg viewBox="0 0 62 46"><rect x="6" y="6" width="50" height="34" rx="7" fill="#19b36b"/><rect x="6" y="6" width="50" height="34" rx="7" fill="none" stroke="#fffaf0" stroke-width="3"/><circle cx="31" cy="23" r="12" fill="#ffc928"/><path d="M34.500 18.500c-1-1.500-7-2-7 1.200 0 3.400 7.200 1.900 7.200 5.500 0 3.300-6.500 3-7.700.8M31 14.500v17" fill="none" stroke="#7a4a00" stroke-width="2.400" stroke-linecap="round"/></svg><span><b>Sube gente y cobra</b> en las paradas verdes. Con 6 a bordo pagan doble; con 10, triple.</span></li>
+<li><svg viewBox="0 0 62 46"><path fill="#8b7490" d="M8 25c0-10 12-15 24-15s23 5 22 14-12 13-24 13S8 35 8 25z"/><path fill="#1f0e24" d="M14 25c0-7 9-10 18-10s17 3 16 9-9 9-18 9-16-2-16-8z"/><ellipse cx="34" cy="26" rx="9" ry="4" fill="#58a4b0"/></svg><span><b>Los baches</b> y los choques te tiran pasaje.</span></li>
+<li><svg viewBox="0 0 62 46"><path fill="#8a4524" d="M10 17h42c0 14-9 24-21 24S10 31 10 17z"/><ellipse cx="31" cy="17" rx="21" ry="6.500" fill="#6b3218"/><ellipse cx="31" cy="17.500" rx="17.500" ry="4.600" fill="#fff6e4"/><path d="M15 27l4 3 4-3 4 3 4-3 4 3 4-3 4 3 4-3" fill="none" stroke="#ffc928" stroke-width="2.500"/></svg><span><b>El pozol</b> te da turbo y te protege de los baches.</span></li>
+</ul><button class="go" id="listo">Ya entendí</button></div></section>
+
+<section class="panel velo" id="records" hidden><div class="card"><h2>Récords</h2><div id="recMapas" class="mapas" role="radiogroup" aria-label="Ruta"></div>
+<div id="recCats" role="radiogroup" aria-label="Qué récord"><button role="radio">Dinero</button><button role="radio">Tiempo</button><button role="radio">Pasaje</button></div>
+<p id="alcance" role="status"></p><ol id="lista"></ol><p id="nadie" hidden></p>
+<div id="mios" hidden><span>Juegas como <b id="soy"></b></span><span><button class="liga" id="cambiar">Cambiar</button><button class="liga" id="borrar">Borrar mis marcas</button></span></div>
+<form id="cambia" hidden><label for="otro">Apodo nuevo</label><input id="otro" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button>Guardar</button></form>
+<button class="alt" id="cierra">Volver</button></div></section>
+
+<section class="panel velo" id="pausa" hidden><div class="card"><h2>Pausa</h2><p>El pasaje te espera.</p><button class="go" id="sigue">Seguir</button><div class="two"><button class="alt" id="reinicia">Empezar de nuevo</button><button class="alt" id="salir">Salir</button></div></div></section>
+
+<section class="panel velo" id="end" hidden><div class="card"><h2 id="rank"></h2><div class="num" id="total"></div><p id="line"></p><ol id="table"></ol>
+<p id="puesto" role="status" hidden></p>
+<form id="apodar" hidden><label for="apodo">¿Qué apodo ponemos en la tabla?</label><input id="apodo" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button>Guardar</button><small>Lo ven todos los que juegan. No pongas tu nombre completo.</small></form>
+<button class="go" id="again">Otra carrera</button><div class="two"><button class="alt" id="finRec">Récords</button><button class="alt" id="copy">Retar</button></div><button class="liga" id="other">Cambiar de ruta</button><p id="copytxt" hidden></p></div></section>
+<div id="tag" hidden>Un juego de Pozolcode. Personajes ficticios.</div>
+
+<div id="carga" role="progressbar" aria-label="Cargando el juego" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<svg class="nube" style="top:27%;animation-delay:-6s" viewBox="0 0 150 60"><path d="M22 52a18 18 0 0 1 2-35 26 26 0 0 1 48-6 22 22 0 0 1 38 10 16 16 0 0 1 10 31z"/></svg><svg class="nube" style="top:38%;width:100px;animation-delay:-19s" viewBox="0 0 150 60"><path d="M22 52a18 18 0 0 1 2-35 26 26 0 0 1 48-6 22 22 0 0 1 38 10 16 16 0 0 1 10 31z"/></svg>
+<div class="titulo" aria-hidden="true"><span>¡Súbale,</span><span>hay lugar!</span></div>
+<div class="suelo"><div class="calle"></div></div>
+<div class="combi"><div class="caja"><img src="imagenes/carga-vacia.webp" alt="" width="960" height="704"><img id="verde" src="imagenes/carga-llena.webp" alt="" width="960" height="704"></div><img class="ll" style="left:26.15%" src="imagenes/llanta.webp" alt="" width="224" height="224"><img class="ll" style="left:74.48%" src="imagenes/llanta.webp" alt="" width="224" height="224"></div>
+<div class="lee"><div class="num" id="pct">0%</div><p id="frase">Calentando el motor</p><div id="fallo" hidden><button id="otravez">Reintentar</button></div></div>
+</div>
+<noscript><style>#carga{display:none}</style><p style="padding:40px 20px;text-align:center;font-weight:700">Para jugar, activa JavaScript en tu navegador.</p></noscript>
+</main>
+<!-- qué se descarga y cuánto pesa, para llenar la franja. El servidor pone los tamaños exactos al encender -->
+<script type="application/json" id="archivos">[{"f": "three.min.js", "b": 669884}, {"f": "combi-modelo.js", "b": 598909}, {"f": "pasajeros-modelo.js", "b": 122384}, {"f": "chofer-modelo.js", "b": 125986}, {"f": "monumentos-modelo.js", "b": 1431484}, {"f": "juego.js", "b": 71438}]</script>
+<script src="carga.js"></script>
+</body></html>
