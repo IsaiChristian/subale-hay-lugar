@@ -1,0 +1,13 @@
+# solo entra a la imagen lo que el juego necesita
+*
+!index.html
+!carga.js
+!juego.js
+!manifest.webmanifest
+!three.min.js
+!*-modelo.js
+!imagenes
+!letras
+!servidor
+servidor/datos*
+servidor/.env*
